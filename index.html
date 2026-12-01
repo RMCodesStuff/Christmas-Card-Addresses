@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Card List</title>
+<meta name="theme-color" content="#14205e">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm household tool, quick and tidy on a phone
+   IDEA: a box of addressed holiday envelopes
+   PICTURE: the list itself: each household is an envelope whose stamp fills in red once the card is sent
+   COLOUR and TYPE: pen-blue ink on white envelopes, winterberry-red stamp, airmail stripe; Patrick Hand for addresses, Figtree for controls
+   LAYOUT: navy header with the season's progress, sticky search and filters, envelope grid, floating Add; a sign-in card until Google says who you are */
+:root{color-scheme:light;--bg:#ffffff;--ink:#151d4f;--muted:#5a628e;--line:#dde2ef;--env:#ffffff;--pen:#1d2d98;--hdr:#14205e;--red:#c42a30;--field:#ffffff;--chip:#eef1fa;--amb:#fff2d3;--ambi:#7a5000;--navy:#14205e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1233;--ink:#eef1ff;--muted:#aab1dd;--line:#29336f;--env:#131b48;--pen:#cdd6ff;--hdr:#070c26;--red:#ff7377;--field:#0e163e;--chip:#1a2358;--amb:#3a2d0e;--ambi:#ffd27a;--navy:#cdd6ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1233;--ink:#eef1ff;--muted:#aab1dd;--line:#29336f;--env:#131b48;--pen:#cdd6ff;--hdr:#070c26;--red:#ff7377;--field:#0e163e;--chip:#1a2358;--amb:#3a2d0e;--ambi:#ffd27a;--navy:#cdd6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hdr{background:var(--hdr);color:#fff}
+.stripe{height:9px;background:repeating-linear-gradient(135deg,#c42a30 0 14px,#fff 14px 24px,#2a3d9c 24px 38px,#fff 38px 48px)}
+.hin{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.sub{margin:4px 0 0;color:#c9d0f5}
+.season{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#c9d0f5}
+.season select{min-height:44px;border-radius:8px;border:1px solid #3a4a9c;background:#1d2b74;color:#fff;padding:0 34px 0 12px;font-size:17px;font-weight:600}
+.prog{grid-column:1/-1;display:grid;gap:8px}
+.big{font-size:20px;font-weight:600}.big b{font-size:30px}
+.bar{height:10px;border-radius:6px;background:#2a3778;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#e2484d;border-radius:6px;transition:width .5s}
+.small{font-size:14px;color:#c9d0f5;min-height:1.2em}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tin{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) 0;display:flex;gap:8px}
+.tin input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--field);font-size:16px}
+.tin select,.btn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-weight:600}
+.chips{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;min-height:38px;border:1px solid transparent;border-radius:20px;background:var(--chip);padding:0 14px;font-weight:600;font-size:14px}
+.chip span{opacity:.65;margin-left:2px}.chip.on{background:var(--navy);color:var(--bg)}
+.chip.tagc{border-color:var(--line);background:transparent}.chip.tagc.on{background:var(--red);color:#fff;border-color:var(--red)}
+.div{flex:none;width:1px;background:var(--line);margin:4px 2px}
+main{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 120px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.env{background:var(--env);border:1px solid var(--line);border-radius:10px;padding:16px 16px 12px;position:relative;box-shadow:0 8px 20px -16px rgba(20,32,94,.6);display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.env.arch{opacity:.6}
+.stamp{position:absolute;top:12px;right:12px;width:54px;height:62px;border:2px dashed var(--line);border-radius:4px;display:grid;place-content:center;text-align:center;font-size:12px;color:var(--muted);line-height:1.15}
+.env.sent .stamp{border:3px double var(--red);color:var(--red);transform:rotate(-7deg);font-weight:700}
+.env.sent .stamp b{font-size:15px}
+.addr{font-family:'Patrick Hand',Figtree,cursive;font-size:20px;line-height:1.22;color:var(--pen);padding-right:66px;overflow-wrap:anywhere}
+.addr .nm{font-size:24px;margin-bottom:2px}
+.rev{margin:0;background:var(--amb);color:var(--ambi);border-radius:6px;padding:6px 10px;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:1px 9px;color:var(--muted)}
+.tag.got{border-color:var(--navy);color:var(--navy);font-weight:600}
+.acts{display:flex;gap:6px;margin-left:auto}
+.tg{min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:22px;padding:0 14px;font-weight:600;font-size:14px;color:var(--muted)}
+.tg.on{border-color:var(--red);background:var(--red);color:#fff}.tg[data-t=recv].on{border-color:var(--navy);background:var(--navy);color:var(--bg)}
+.tg.on::before{content:"\2713\00a0"}
+.ro .tg,.ro #fab{display:none}
+#status{max-width:640px;margin:20px auto;padding:0 16px;color:var(--muted);text-align:center}
+#status:empty{display:none}
+#fab{position:fixed;right:max(16px,calc(50vw - 604px));bottom:max(18px,env(safe-area-inset-bottom));z-index:6;min-height:56px;padding:0 24px;border-radius:28px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;box-shadow:0 10px 24px -8px rgba(150,20,30,.6)}
+#ov{position:fixed;inset:0;z-index:20;background:rgba(5,9,32,.55);display:flex;align-items:flex-end;justify-content:center}
+#ov[hidden]{display:none}
+#sh{background:var(--bg);width:100%;max-width:580px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px max(4vw,18px) calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#ov{align-items:center}#sh{border-radius:18px}}
+#sh h2{margin:0 0 12px;font-size:24px;line-height:1.15}
+#sh p{margin:0 0 12px}
+.f{display:grid;gap:10px}
+.f label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.f input,.f textarea,.f select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field);font-size:16px;font-weight:400;color:var(--ink)}
+.f textarea{min-height:80px;resize:vertical}
+.r3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px}
+.ck{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;color:var(--ink)!important;font-weight:500!important;min-height:44px}
+.ck input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.hist{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.hist legend{font-weight:700;padding:0 6px}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.hrow b{width:3.2em}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.btns .sp{flex:1}
+.pri{min-height:46px;border:0;border-radius:10px;background:var(--red);color:#fff;padding:0 20px;font-weight:700}
+.gh{min-height:46px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:0 16px;font-weight:600}
+.gh.dg{color:var(--red);border-color:transparent}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--env);padding:14px 16px;margin-bottom:10px;font-weight:600}
+.opt small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+.warn{background:var(--amb);color:var(--ambi);border-radius:8px;padding:8px 12px;font-size:14px}
+.meta{font-size:13px;color:var(--muted)}
+.prev{font-size:14px;color:var(--muted);margin:0;padding-left:18px}
+.scan{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.scan .addr{font-size:19px;padding-right:0}
+.scan .why{font-size:14px;color:var(--muted);margin:6px 0}
+.mini{min-height:40px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:0 12px;font-weight:600;font-size:14px;margin:4px 6px 0 0}
+.mini.p{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;max-width:min(92vw,520px);box-shadow:0 10px 30px -10px #000}
+#toast[hidden]{display:none}#toast button{border:0;background:transparent;color:var(--bg);font-weight:700;text-decoration:underline;min-height:36px}
+.gate{max-width:520px;margin:28px auto;padding:0 16px}
+.gate .card{background:var(--env);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:0 8px 20px -16px rgba(20,32,94,.6)}
+.gate h2{margin:0 0 8px;font-size:24px;line-height:1.15}.gate p{margin:0 0 14px;color:var(--muted)}
+.gate .pri{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.gate .gh{width:100%;margin-top:10px}
+.gate code{background:var(--chip);padding:1px 6px;border-radius:5px}
+body:not([data-s=ready]) .tools,body:not([data-s=ready]) main,body:not([data-s=ready]) #fab,body:not([data-s=ready]) .prog,body:not([data-s=ready]) #status,body:not([data-s=ready]) .season{display:none}
+body[data-s=ready] .gate{display:none}
+.who{font-size:14px;color:var(--muted);margin:0 0 12px}
+.f .hint{font-size:13px;font-weight:400;color:var(--muted)}
+.opt[aria-disabled=true]{opacity:.65}
+@media(max-width:600px){.hin{grid-template-columns:1fr}.season{flex-direction:row;align-items:center;gap:10px}.tin select{max-width:7.5em}.r3{grid-template-columns:1fr 1fr}.r3 label:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body data-s="loading">
+<header class="hdr">
+  <div class="stripe"></div>
+  <div class="hin">
+    <div><h1>Christmas cards</h1><p class="sub" id="sub">Our address list</p></div>
+    <label class="season">Season <select id="season" aria-label="Season"><option>2026</option></select></label>
+    <div class="prog" aria-live="polite">
+      <div class="big"><b id="sentN">0</b> of <span id="totN">0</span> cards sent</div>
+      <div class="bar"><i id="barI"></i></div>
+      <div class="small" id="progNote"></div>
+    </div>
+  </div>
+</header>
+<section class="gate" id="gate" aria-live="polite">
+  <div class="card">
+    <h2 id="gt">Opening the card box&hellip;</h2>
+    <p id="gp"></p>
+    <button id="signin" class="pri" hidden><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#fff" opacity=".85" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#fff" opacity=".7" d="M10.5 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#fff" opacity=".55" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button>
+    <button id="signout2" class="gh" hidden>Use a different account</button>
+    <p id="gerr" class="warn" hidden></p>
+  </div>
+</section>
+<div class="tools">
+  <div class="tin">
+    <input id="q" type="search" placeholder="Search" aria-label="Search">
+    <select id="sort" aria-label="Sort"><option value="last">By name</option><option value="city">By place</option><option value="recent">Recently changed</option></select>
+    <button class="btn" id="moreBtn">More</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+<main id="list" aria-label="Addresses"></main>
+<p id="status"></p>
+<button id="fab">+ Add</button>
+<div id="ov" hidden><div id="sh" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

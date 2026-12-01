@@ -1,0 +1,7 @@
+# Address data never belongs in this public repo.
+*backup*.json
+seed*.json
+*.csv
+*.pdf
+.DS_Store
+node_modules/
