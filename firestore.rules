@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Only the Google accounts listed below can read or change the address list.
+// Replace the two example addresses with yours (lowercase), then Publish in
+// Firebase console -> Firestore Database -> Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'ricky@example.com',
+          'kate@example.com'
+        ];
+    }
+    match /{document=**} {
+      allow read, write: if allowed();
+    }
+  }
+}
